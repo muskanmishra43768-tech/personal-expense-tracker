@@ -700,7 +700,25 @@
         footer { color:#907d8e; }
         @media (prefers-color-scheme: dark) { body { background:#fff9fc !important; color:#514454 !important; } }
 
-    </style>
+    
+
+/* Subtle visual polish — keeps the original Profile layout and behavior intact */
+@keyframes profilePageEnter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes profileAvatarFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.content { animation: profilePageEnter .55s ease both; }
+.page-hero { animation: profilePageEnter .65s ease both; }
+.profile-avatar { animation: profileAvatarFloat 4s ease-in-out infinite; transition: box-shadow .25s ease, transform .25s ease; }
+.profile-card, .form-card, .profile-tip { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.profile-card:hover, .form-card:hover, .profile-tip:hover { transform: translateY(-3px); }
+.input-wrap input, .input-wrap textarea, .input-wrap select, input, textarea, select { transition: border-color .2s ease, box-shadow .2s ease; }
+input:focus, textarea:focus, select:focus { outline: none; }
+button, .btn, input[type=submit], a { transition: transform .2s ease, filter .2s ease; }
+button:hover, .btn:hover, input[type=submit]:hover { transform: translateY(-2px); filter: brightness(1.06); }
+nav a, .sidebar a { transition: transform .2s ease, background-color .2s ease; }
+nav a:hover, .sidebar a:hover { transform: translateX(3px); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+</style>
 
 </head>
 
