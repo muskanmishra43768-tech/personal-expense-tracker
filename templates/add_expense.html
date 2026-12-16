@@ -881,6 +881,38 @@
         }
         /* ===== End pastel theme overrides ===== */
 
+    
+
+/* ===== SpendWise gentle visual animations (visual-only) ===== */
+:root { --sw-pink:#df8eb5; --sw-lilac:#bba7ef; --sw-mint:#a8d9c3; }
+.sidebar { transition: transform .35s ease, box-shadow .35s ease; }
+.brand-icon { animation: sw-soft-float 4s ease-in-out infinite; }
+.form-card, .summary-card { animation: sw-rise .65s both; transition: box-shadow .3s ease, transform .3s ease; }
+.summary-card { animation-delay:.08s; }
+.form-card:hover, .summary-card:hover { box-shadow:0 18px 42px rgba(126,83,127,.14); }
+.category, .payment-option { position:relative; overflow:hidden; transition:transform .22s ease, box-shadow .22s ease, background .22s ease; }
+.category:hover, .payment-option:hover { transform:translateY(-3px); box-shadow:0 8px 18px rgba(189,93,145,.13); }
+.category.selected, .payment-option.selected { transform:translateY(-1px); }
+.amount-input input { transition:transform .2s ease, box-shadow .25s ease, border-color .25s ease; }
+.amount-input input:focus { transform:translateY(-1px); }
+.save-button { position:relative; overflow:hidden; transition:transform .22s ease, box-shadow .22s ease, filter .22s ease; }
+.save-button:hover { transform:translateY(-3px); box-shadow:0 13px 25px rgba(189,93,145,.28); filter:brightness(1.04); }
+.cancel-button { transition:transform .22s ease, background .22s ease; }
+.cancel-button:hover { transform:translateY(-2px); background:#fff0f6; }
+.preview-amount h2 { transition:transform .25s ease, color .25s ease; }
+.preview-category { transition:transform .22s ease, background .22s ease; }
+.preview-category:hover { transform:translateX(4px); background:rgba(255,255,255,.12); }
+.sw-money-float { position:fixed; z-index:2; pointer-events:none; opacity:0; font-size:22px; animation:sw-money-rise 3.8s ease-in-out infinite; filter:drop-shadow(0 5px 8px rgba(140,90,130,.13)); }
+.sw-money-float.one { left:27%; bottom:8%; animation-delay:0s; }
+.sw-money-float.two { right:7%; bottom:13%; animation-delay:1.5s; font-size:18px; }
+.sw-money-float.three { right:30%; top:16%; animation-delay:2.5s; font-size:16px; }
+.sw-burst { position:fixed; z-index:2000; pointer-events:none; font-size:17px; animation:sw-burst .75s ease-out forwards; }
+@keyframes sw-rise { from{opacity:0;transform:translateY(13px)} to{opacity:1;transform:translateY(0)} }
+@keyframes sw-soft-float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+@keyframes sw-money-rise { 0%{opacity:0;transform:translateY(12px) rotate(-8deg)} 18%{opacity:.42} 75%{opacity:.35} 100%{opacity:0;transform:translateY(-65px) rotate(12deg)} }
+@keyframes sw-burst { 0%{opacity:0;transform:translate(0,0) scale(.5)} 20%{opacity:1} 100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.15) rotate(25deg)} }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } .sw-money-float { display:none!important; } }
+
     </style>
 </head>
 
@@ -1594,5 +1626,25 @@
 
     </script>
 
+
+<script>
+(function(){
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  ['₹','🪙','✨'].forEach(function(symbol,i){
+    var el=document.createElement('span'); el.className='sw-money-float '+['one','two','three'][i]; el.textContent=symbol; document.body.appendChild(el);
+  });
+  document.addEventListener('click',function(event){
+    var target=event.target.closest('.save-button, .category, .payment-option, .quick-btn');
+    if(!target) return;
+    var symbols=['₹','✦','🪙','✨'];
+    for(var i=0;i<5;i++){
+      var bit=document.createElement('span'); bit.className='sw-burst'; bit.textContent=symbols[i%symbols.length];
+      bit.style.left=event.clientX+'px'; bit.style.top=event.clientY+'px';
+      bit.style.setProperty('--dx',(Math.random()*90-45)+'px'); bit.style.setProperty('--dy',(Math.random()*-75-15)+'px');
+      document.body.appendChild(bit); setTimeout(function(node){node.remove();},800,bit);
+    }
+  });
+})();
+</script>
 </body>
 </html>
