@@ -50,6 +50,28 @@ body:after{color:rgba(173,104,126,.10)!important}
 .empty-icon{background:#fce4ed!important}.empty-state h3{color:#594451!important}.empty-state p,footer{color:#a18495!important}.empty-button{background:linear-gradient(135deg,#e58eaf,#f2b49d)!important;box-shadow:0 5px 14px rgba(208,115,151,.2)}
 @media(prefers-color-scheme:dark){body{background:#fffafc!important;color:#443541!important}.topbar{background:rgba(255,250,252,.96)!important;color:#493a46!important}}
 
+
+
+/* ===== SpendWise subtle motion polish: visual-only ===== */
+@keyframes swReportEnter{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes swReportFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes swReportShine{0%{background-position:180% 0}100%{background-position:-180% 0}}
+.content{animation:swReportEnter .65s cubic-bezier(.2,.7,.2,1) both}
+.page-hero{animation:swReportEnter .7s .06s both}
+.summary-card,.report-card,.chart-card,.history-card,.empty-state,.filter-card,.report-section{animation:swReportEnter .65s both;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.summary-card:hover,.report-card:hover,.chart-card:hover,.history-card:hover,.filter-card:hover,.report-section:hover{transform:translateY(-5px);box-shadow:0 17px 34px rgba(158,105,151,.15)!important;border-color:rgba(224,166,202,.75)!important}
+.logo-icon,.top-icon{animation:swReportFloat 4.5s ease-in-out infinite}
+button,.btn,.download-btn,.export-btn,.print-btn,.empty-button{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;position:relative;overflow:hidden}
+button:hover,.btn:hover,.download-btn:hover,.export-btn:hover,.print-btn:hover,.empty-button:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(181,121,166,.2);filter:saturate(1.08)}
+input,select{transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+input:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(225,164,199,.18)!important;border-color:#d99bc1!important}
+tbody tr{transition:background .2s ease,transform .2s ease}
+tbody tr:hover{background:rgba(249,225,239,.45)!important}
+.nav-menu a,.nav-link{transition:transform .22s ease,background .22s ease,color .22s ease}
+.nav-menu a:hover,.nav-link:hover{transform:translateX(4px)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(207,157,210,.7);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
