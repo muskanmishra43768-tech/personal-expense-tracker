@@ -110,6 +110,35 @@ button:hover,.btn:hover,.primary-btn:hover,.save-button:hover{filter:brightness(
 footer{color:#947d94 !important}
 @media(prefers-color-scheme:dark){body{background:linear-gradient(135deg,#fff8fc 0%,#fff7ef 48%,#f2fbff 100%) !important;color:#49384b !important}}
 
+
+
+/* ===== SpendWise subtle motion polish: visual-only ===== */
+@keyframes swBudgetEnter{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes swBudgetFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(3deg)}}
+@keyframes swBudgetShine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.content{animation:swBudgetEnter .65s cubic-bezier(.2,.7,.2,1) both}
+.page-hero{isolation:isolate}
+.page-hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.38) 48%,transparent 72%);background-size:200% 100%;animation:swBudgetShine 8s ease-in-out infinite}
+.logo-icon,.top-icon{animation:swBudgetFloat 4.5s ease-in-out infinite}
+.form-card,.history-card,.side-card,.tips-card{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.form-card:hover,.history-card:hover,.side-card:hover,.tips-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(150,101,138,.13)!important;border-color:#e7c5dc!important}
+.budget-item{transition:transform .25s ease,box-shadow .25s ease,background .25s ease!important}
+.budget-item:hover{transform:translateX(4px);box-shadow:0 8px 18px rgba(164,111,151,.10)!important}
+.month-icon{transition:transform .3s ease,box-shadow .3s ease}
+.budget-item:hover .month-icon{transform:rotate(-5deg) scale(1.07);box-shadow:0 5px 12px rgba(181,126,166,.16)}
+.form-control{transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease!important}
+.form-control:focus{transform:translateY(-1px)}
+.save-button{position:relative;overflow:hidden;transition:transform .25s ease,filter .25s ease,box-shadow .25s ease!important}
+.save-button:after{content:"";position:absolute;top:-50%;left:-70%;width:45%;height:200%;transform:skewX(-22deg);background:rgba(255,255,255,.38);transition:left .55s ease;pointer-events:none}
+.save-button:hover:after{left:130%}
+.preview{transition:transform .25s ease,box-shadow .25s ease}
+.preview:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(181,126,166,.12)}
+.flash-message,.flash-success,.flash-error{animation:swBudgetEnter .35s ease both}
+.sidebar .nav-menu a,.logout{transition:transform .22s ease,background .22s ease,box-shadow .22s ease}
+.sidebar .nav-menu a:hover{transform:translateX(4px)}
+:focus-visible{outline:2px solid #c98fb4!important;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 
