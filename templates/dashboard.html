@@ -1284,44 +1284,64 @@ body:before{content:'₹   $   ₹   €   $';color:rgba(103,64,114,.035)!import
 @media(max-width:600px){.content{padding:12px!important}.welcome{padding:22px!important}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.stat-card{padding:15px!important}.stat-card h3{font-size:21px!important}.info-strip{padding-right:100px!important}.info-strip:after{width:100px;height:105px}.topbar{gap:10px!important}}
 
     
-        /* ===== SpendWise subtle money animations (visual only) ===== */
-        .stat-card, .panel, .info-card, .welcome, .quick-btn {
-            will-change: transform;
+
+        /* ===== Subtle dashboard motion polish ===== */
+        @keyframes swFadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
         }
-        .stat-card, .panel, .info-card {
-            animation: swFadeUp .65s both;
+        @keyframes swSoftFloat {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-5px); }
         }
-        .stats-grid .stat-card:nth-child(2) { animation-delay: .08s; }
-        .stats-grid .stat-card:nth-child(3) { animation-delay: .16s; }
-        .dashboard-grid .panel:nth-child(2) { animation-delay: .12s; }
+        @keyframes swProgressIn {
+            from { transform: scaleX(0); transform-origin: left; }
+            to   { transform: scaleX(1); transform-origin: left; }
+        }
+        .main { animation: swFadeUp .55s ease both; }
+        .welcome { animation: swFadeUp .65s .06s ease both; }
+        .quick-actions { animation: swFadeUp .6s .12s ease both; }
+        .stats-grid .stat-card { animation: swFadeUp .55s ease both; }
+        .stats-grid .stat-card:nth-child(1) { animation-delay: .08s; }
+        .stats-grid .stat-card:nth-child(2) { animation-delay: .14s; }
+        .stats-grid .stat-card:nth-child(3) { animation-delay: .20s; }
+        .stats-grid .stat-card:nth-child(4) { animation-delay: .26s; }
+        .dashboard-grid .panel, .info-strip .info-card {
+            animation: swFadeUp .6s .18s ease both;
+        }
+        .stat-card, .panel, .info-card, .quick-btn, .nav-link,
+        .expense-row, .view-link, .avatar, .notification {
+            transition: transform .25s ease, box-shadow .25s ease,
+                        background-color .25s ease, border-color .25s ease;
+        }
         .stat-card:hover, .panel:hover, .info-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 16px 32px rgba(190, 116, 164, .14);
+            box-shadow: 0 17px 34px rgba(139, 83, 125, .13) !important;
         }
-        .stat-icon { transition: transform .35s ease, filter .35s ease; }
-        .stat-card:hover .stat-icon { transform: rotate(-8deg) scale(1.12); filter: drop-shadow(0 5px 7px rgba(210,100,160,.22)); }
-        .progress-bar { animation: swProgress 1.1s ease-out both; }
-        .welcome::after { animation: swCoinFloat 6s ease-in-out infinite; transform-origin: center; }
-        .sw-money-float {
-            position: fixed; z-index: 5; pointer-events: none;
-            font-size: 20px; opacity: 0;
-            animation: swMoneyRise 2.8s ease-out forwards;
-            filter: drop-shadow(0 4px 7px rgba(180,100,150,.18));
+        .quick-btn:hover { transform: translateY(-3px) scale(1.015); }
+        .nav-link:hover .nav-icon { transform: scale(1.12) rotate(-5deg); }
+        .nav-icon { transition: transform .25s ease; }
+        .avatar:hover { transform: scale(1.07); }
+        .notification:hover { transform: translateY(-2px) rotate(-6deg); }
+        .expense-row { transition: background-color .22s ease, padding-left .22s ease; }
+        .expense-row:hover { background: rgba(255, 231, 241, .42); padding-left: 7px; }
+        .progress-bar { animation: swProgressIn .9s .25s ease both; }
+        .welcome::after { animation: swSoftFloat 5s ease-in-out infinite; }
+        .quick-btn:focus-visible, .nav-link:focus-visible,
+        .view-link:focus-visible, .mobile-menu:focus-visible {
+            outline: 3px solid rgba(217, 95, 145, .35);
+            outline-offset: 3px;
         }
-        .sw-money-burst {
-            position: fixed; z-index: 1200; pointer-events: none;
-            font-size: 17px; animation: swBurst .85s ease-out forwards;
-        }
-        @keyframes swFadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
-        @keyframes swProgress { from { width:0; } }
-        @keyframes swCoinFloat { 0%,100% { transform:translateY(0) rotate(0); } 50% { transform:translateY(12px) rotate(7deg); } }
-        @keyframes swMoneyRise { 0% { opacity:0; transform:translateY(20px) rotate(-15deg) scale(.7); } 15% {opacity:.65;} 100% {opacity:0; transform:translateY(-115px) rotate(22deg) scale(1.12);} }
-        @keyframes swBurst { 0% { opacity:1; transform:translate(0,0) scale(.6); } 100% { opacity:0; transform:translate(var(--dx),var(--dy)) scale(1.25) rotate(35deg); } }
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
         }
 
-</style>
+    </style>
 
 </head>
 
@@ -2201,40 +2221,7 @@ body:before{content:'₹   $   ₹   €   $';color:rgba(103,64,114,.035)!import
             }
         );
 
-    
-        /* Gentle floating currency accents and click sparkle */
-        (function spendWiseDecorations() {
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            const symbols = ['₹', '🪙', '💸'];
-            function floatMoney() {
-                const item = document.createElement('span');
-                item.className = 'sw-money-float';
-                item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-                item.style.left = (8 + Math.random() * 84) + 'vw';
-                item.style.bottom = (8 + Math.random() * 18) + 'vh';
-                document.body.appendChild(item);
-                item.addEventListener('animationend', () => item.remove(), {once:true});
-            }
-            const timer = window.setInterval(floatMoney, 4200);
-            window.addEventListener('pagehide', () => clearInterval(timer), {once:true});
-            document.addEventListener('click', function(event) {
-                if (event.target.closest('a, button')) {
-                    for (let i = 0; i < 4; i++) {
-                        const sparkle = document.createElement('span');
-                        sparkle.className = 'sw-money-burst';
-                        sparkle.textContent = i % 2 ? '✦' : '₹';
-                        sparkle.style.left = event.clientX + 'px';
-                        sparkle.style.top = event.clientY + 'px';
-                        sparkle.style.setProperty('--dx', (Math.random()*70-35) + 'px');
-                        sparkle.style.setProperty('--dy', (Math.random()*-65-10) + 'px');
-                        document.body.appendChild(sparkle);
-                        sparkle.addEventListener('animationend', () => sparkle.remove(), {once:true});
-                    }
-                }
-            });
-        })();
-
-</script>
+    </script>
 
 
 </body>
