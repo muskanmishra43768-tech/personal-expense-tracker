@@ -748,6 +748,60 @@ body:before{content:'₹   $   ₹   $   €';position:fixed;inset:10% auto auto
 @media(max-width:900px){.hero{grid-template-columns:1fr!important;padding:28px 24px!important}.hero-content{max-width:100%!important}.hero-cartoon{width:min(82%,380px);margin:15px auto -30px!important}.topbar{margin:12px!important;padding:18px!important}.content{padding:18px!important}}
 @media(max-width:600px){.hero{min-height:0!important;padding:25px 20px!important}.hero h2{font-size:34px!important}.hero-cartoon{width:100%;margin:12px auto -24px!important}.hero-cartoon img{max-height:330px}.feature-grid{grid-template-columns:1fr!important}.top-actions{gap:8px!important}.top-actions a{padding:9px 12px!important}.content{padding:14px!important}}
 
+    
+
+        /* ===== Subtle motion polish: existing Home design preserved ===== */
+        @keyframes swPageEnter {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes swSoftFloat {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-7px); }
+        }
+        @keyframes swBadgeGlow {
+            0%, 100% { box-shadow: 0 0 0 rgba(255,109,157,0); }
+            50%      { box-shadow: 0 5px 18px rgba(255,109,157,.14); }
+        }
+        .main { animation: swPageEnter .65s ease both; }
+        .hero { animation: swPageEnter .75s .08s ease both; }
+        .hero-cartoon img { animation: swSoftFloat 4.8s ease-in-out infinite; }
+        .small-badge { animation: swBadgeGlow 3.8s ease-in-out infinite; }
+        .feature-card, .quick-card {
+            transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+            will-change: transform;
+        }
+        .feature-card:hover, .quick-card:hover {
+            transform: translateY(-5px) scale(1.012);
+        }
+        .feature-icon, .quick-icon, .brand-icon {
+            transition: transform .28s ease, box-shadow .28s ease;
+        }
+        .feature-card:hover .feature-icon, .quick-card:hover .quick-icon {
+            transform: rotate(-5deg) scale(1.08);
+            box-shadow: 0 7px 16px rgba(190,119,161,.16);
+        }
+        .brand-icon:hover { transform: rotate(-7deg) scale(1.06); }
+        .hero-buttons a, .top-actions a, .mobile-login {
+            transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+        }
+        .hero-buttons a:hover, .top-actions a:hover, .mobile-login:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.025);
+        }
+        .menu a:focus-visible, a:focus-visible {
+            outline: 3px solid rgba(223,131,173,.55);
+            outline-offset: 3px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+
     </style>
 </head>
 
