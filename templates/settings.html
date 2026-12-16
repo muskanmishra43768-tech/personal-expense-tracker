@@ -427,6 +427,25 @@ body.dark-mode .setting{
         gap:8px;
     }
 }
+
+
+/* Subtle visual polish - existing layout, theme and functionality preserved */
+.content{animation:settingsEnter .55s ease both}
+.hero{animation:settingsEnter .65s ease both}
+.grid .card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;will-change:transform}
+.grid .card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(120,90,150,.12)}
+.logo-icon{transition:transform .3s ease}
+.logo-icon:hover{transform:rotate(-8deg) scale(1.06)}
+.btn{transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 8px 18px rgba(120,90,150,.18)}
+.nav a{transition:transform .18s ease,background-color .18s ease}
+.nav a:hover{transform:translateX(3px)}
+.setting{transition:background-color .2s ease}
+.setting:hover{background:rgba(150,120,170,.045)}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@keyframes settingsEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 
