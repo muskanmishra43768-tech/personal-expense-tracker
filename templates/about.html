@@ -596,7 +596,36 @@
         .money-watermark span:nth-child(4){right:23%;bottom:5%;color:#f59e0b;transform:rotate(-9deg)}
         .money-watermark span:nth-child(5){right:43%;top:43%;color:#ec4899;transform:rotate(8deg)}
 
-    </style>
+    
+
+/* Subtle visual polish - existing layout, theme and functionality preserved */
+.hero, .about-card, .mission-card, .highlight, .tech, .cta {
+    animation: aboutFadeUp .65s ease both;
+}
+.hero { animation-delay: .04s; }
+.about-card { animation-delay: .10s; }
+.mission-card { animation-delay: .16s; }
+.about-card, .mission-card, .tech, .highlight {
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.about-card:hover, .mission-card:hover, .tech:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(80, 55, 120, .12);
+}
+.highlight:hover { transform: translateY(-2px); }
+.hero-badge, .top-icon, .mission-icon { transition: transform .25s ease; }
+.hero-badge:hover, .top-icon:hover, .mission-icon:hover { transform: translateY(-2px) scale(1.03); }
+.nav a { transition: transform .2s ease, background-color .2s ease; }
+.nav a:hover { transform: translateX(3px); }
+button, .btn, .cta a { transition: transform .2s ease, box-shadow .2s ease; }
+button:hover, .btn:hover, .cta a:hover { transform: translateY(-2px); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@keyframes aboutFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+</style>
 
 <style id="final-pink-override">
 /* Pink theme override: visual styling only; routes and page functionality stay unchanged */
